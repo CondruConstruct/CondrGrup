@@ -25,10 +25,17 @@
       crossorigin
       href="fonts/newsreader-latin-wght-italic.woff2"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=30a" />
     <link rel="stylesheet" href="quote.css" />
-    <link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="vendor/three.js" />
-    <noscript><style>.controls, .menu {display:none}</style></noscript>
+    <link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="vendor/three.js?v=30a" />
+    <noscript
+      ><style>
+        .controls,
+        .menu {
+          display: none;
+        }
+      </style></noscript
+    >
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -61,9 +68,6 @@
           <div class="art" aria-hidden="true">
             <canvas id="site"></canvas>
             <canvas id="model"></canvas>
-            <canvas id="notes"></canvas>
-            <img class="poster" alt="" src="media/plan.webp" fetchpriority="high" />
-            <img class="room" alt="" src="media/interior.webp" loading="lazy" />
           </div>
           <div class="copy">
             <div class="chapter">
@@ -74,43 +78,16 @@
               </p>
             </div>
             <div class="chapter">
+              <span class="eyebrow">Fundația</span>
+              <h2>Sub nivelul<br /><em>solului.</em></h2>
+              <p>Armăm și betonăm fundațiile, le legăm prin grinzi și turnăm placa de la parter.</p>
+            </div>
+            <div class="chapter">
               <span class="eyebrow">Structura de rezistență</span>
-              <h2>De la fundație<br />la <em>ultimul nivel.</em></h2>
+              <h2>Primul<br /><em>nivel.</em></h2>
               <p>
-                Turnăm fundația, ridicăm stâlpii și legăm fiecare nivel prin grinzi și planșee din beton
-                armat.
+                Ridicăm stâlpii și pereții din beton armat. Grinzile susțin planșeul de deasupra parterului.
               </p>
-            </div>
-            <div class="chapter">
-              <span class="eyebrow">Fațada</span>
-              <h2>Volum<br />și <em>lumină.</em></h2>
-              <p>
-                Închidem pereții exteriori și montăm tâmplăria. Terasele adânci adăpostesc ferestrele de la un
-                nivel la altul.
-              </p>
-            </div>
-            <div class="chapter">
-              <span class="eyebrow">Compartimentări și instalații</span>
-              <h2>În spatele<br /><em>pereților.</em></h2>
-              <p>
-                Trasăm circuitele electrice și conductele de apă înainte de a închide pereții și tavanele din
-                gips-carton.
-              </p>
-            </div>
-            <div class="chapter">
-              <span class="eyebrow">Finisaje interioare</span>
-              <h2>Fiecare<br /><em>suprafață.</em></h2>
-              <p>
-                Tencuim și gletuim pereții, montăm plăcile ceramice și aplicăm vopseaua. Verificăm muchiile,
-                rosturile și lumina.
-              </p>
-            </div>
-            <div class="chapter">
-              <span class="eyebrow">Interior · vizualizare</span>
-              <h2>Un loc<br /><em>al tău.</em></h2>
-              <a class="inline" href="#proiecte"
-                >Vezi lucrările noastre <svg aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
             </div>
           </div>
           <div class="controls">
@@ -126,16 +103,14 @@
               ><span>Derulează pentru a construi</span>
             </button>
             <div class="timeline" role="group" aria-label="Etape">
-              <span id="current">01</span>
+              <span id="current">00%</span>
               <div class="steps">
-                <button aria-label="01 Plan" aria-current="step"></button
-                ><button aria-label="02 Structură"></button><button aria-label="03 Fațadă"></button
-                ><button aria-label="04 Instalații"></button><button aria-label="05 Finisaje"></button
-                ><button aria-label="06 Interior"></button>
+                <button aria-label="Planul parterului" aria-current="step"></button>
+                <button aria-label="Fundația"></button><button aria-label="Primul nivel"></button>
               </div>
-              <span>06</span>
+              <span>30%</span>
             </div>
-            <div class="sheet"><span>Planșa A–01</span><span>Concept</span></div>
+            <div class="sheet"><span>Planșa A–01</span><span>Plan parter</span></div>
           </div>
         </div>
       </section>
@@ -226,7 +201,7 @@
       <span>© 2026 Condr Grup</span><a href="../confidentialitate.html">Confidențialitate</a
       ><a href="#proces">Înapoi sus ↑</a>
     </footer>
-    <script type="module" src="page.js"></script>
+    <script type="module" src="page.js?v=30a"></script>
     <script type="module" src="quote.js"></script>
   </body>
 </html>

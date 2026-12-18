@@ -276,7 +276,7 @@ address a:hover {
   height: 100svh;
 }
 .enhanced #proces {
-  height: 760svh;
+  height: 480svh;
 }
 .stage {
   background: var(--bg);
@@ -297,36 +297,19 @@ address a:hover {
 .art {
   z-index: -1;
 }
-.art img {
-  object-fit: cover;
+#site {
+  mask-image: linear-gradient(to bottom, transparent 6%, black 21%, black 78%, transparent 91%);
 }
-.art .poster:not(.full) {
-  width: min(69vw, 111svh);
-  height: auto;
-  left: 66%;
-  top: 50.6%;
-  transform: translate(-50%, -50%);
-  object-fit: contain;
+.art {
+  mask-image: linear-gradient(to right, transparent 4%, #0002 23%, #000 43%);
 }
 @media (max-aspect-ratio: 9/10), (max-width: 640px) and (orientation: portrait) {
-  .art .poster:not(.full) {
-    left: 50%;
-    top: 32%;
-    width: min(113vw, 70svh);
+  #site {
+    mask-image: none;
   }
-}
-.ready .poster,
-.room {
-  visibility: hidden;
-}
-.art:after {
-  position: absolute;
-  content: '';
-  inset: 0;
-  background:
-    linear-gradient(90deg, #0c0b09d6, transparent 60%),
-    linear-gradient(#0c0b099c, transparent 25%, transparent 70%, #0c0b09ad);
-  opacity: var(--shade, 0);
+  .art {
+    mask-image: linear-gradient(to bottom, #0000 4%, #000 14%, #000 51%, #0000 63%);
+  }
 }
 .copy {
   position: absolute;
@@ -449,7 +432,7 @@ em {
   gap: 5px;
 }
 .steps button {
-  width: clamp(26px, 2.8vw, 52px);
+  width: clamp(40px, 5vw, 92px);
   height: 44px;
   position: relative;
 }
@@ -469,7 +452,6 @@ em {
   transform: scaleX(var(--fill, 0));
   height: 2px;
 }
-.steps button[aria-current]:after,
 .steps button:hover:after {
   transform: scaleX(1);
 }
@@ -745,14 +727,12 @@ footer {
     gap: 12px;
   }
   .steps button {
-    width: clamp(23px, 6vw, 42px);
+    width: clamp(38px, 11vw, 72px);
   }
   .sheet {
     display: none;
   }
-  .art:after {
-    background: linear-gradient(#09090799, transparent 25%, transparent 35%, #090907ea);
-  }
+
   .section-intro {
     display: block;
   }

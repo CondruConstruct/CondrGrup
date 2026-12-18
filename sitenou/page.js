@@ -7,15 +7,12 @@ const chapters = all('.chapter'),
   steps = all('.steps button'),
   links = all('nav a');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const stops = [0, 0.229, 0.484, 0.638, 0.795, 1];
-const boundaries = [0.101, 0.352, 0.535, 0.69, 0.895];
-const sheets = ['Concept', 'Structură', 'Fațadă', 'Instalații', 'Finisaje', 'Interior'];
+const stops = [0, 0.15, 0.3];
+const sheets = ['Plan parter', 'Fundație', 'Structură'];
 let active = 0,
   last = -1,
   scene,
   pending = 0,
-  position = 0,
-  target = 0,
   end = 0;
 const clamp = (x) => Math.max(0, Math.min(x, 1));
 function toggleMenu(open) {
@@ -41,26 +38,23 @@ document.addEventListener('click', (e) => {
   if (!menu.contains(e.target)) toggleMenu(false);
 });
 function go(i) {
-  if (i >= stops.length) {
+  if (!scene || i >= stops.length) {
     $('#proiecte').scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth' });
     return;
   }
-  if (!scene || motion.matches) {
-    position = target = stops[i];
-    render(position);
-    return;
-  }
-  window.scrollTo({ top: Math.round(stops[i] * end), behavior: 'smooth' });
+  window.scrollTo({
+    top: Math.round((stops[i] * end) / 0.3),
+    behavior: motion.matches ? 'instant' : 'smooth',
+  });
 }
 steps.forEach((b, i) => (b.onclick = () => go(i)));
-$('.scroll').onclick = () => go(active + 1);
+$('.scroll').onclick = () => go(active === 2 && scrollY < end - 1 ? 2 : active + 1);
 all('a[href^="#"]').forEach((a) =>
   a.addEventListener('click', (e) => {
     const selector = a.getAttribute('href'),
       element = $(selector);
     if (!element) return;
     e.preventDefault();
-    if (selector === '#proces' && (!scene || motion.matches)) go(0);
     element.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth' });
     if (a.classList.contains('skip')) {
       element.tabIndex = -1;
@@ -69,56 +63,36 @@ all('a[href^="#"]').forEach((a) =>
     if (location.hash !== selector) history.pushState(null, '', selector);
   })
 );
-function render(p) {
-  scene?.frame(p);
-  const index = boundaries.reduce((n, b) => n + (p >= b), 0);
-  if (index !== last) {
-    active = last = index;
-    chapters.forEach((el, i) => {
-      el.classList.toggle('show', i === active);
-      el.style.visibility = i === active ? 'visible' : 'hidden';
-      el.setAttribute('aria-hidden', i !== active);
-      steps[i].style.setProperty('--fill', i <= active ? '1' : '0');
-      if (i === active) steps[i].setAttribute('aria-current', 'step');
-      else steps[i].removeAttribute('aria-current');
-    });
-    $('#current').textContent = '0' + (active + 1);
-    $('.sheet').innerHTML = '<span>Planșa A–0' + (active + 1) + '</span><span>' + sheets[active] + '</span>';
-    $('.scroll span+span').textContent =
-      active === 5
-        ? 'Descoperă proiectele'
-        : motion.matches || !scene
-          ? 'Etapa următoare'
-          : 'Derulează pentru a construi';
-    $('.scroll').setAttribute(
-      'aria-label',
-      active === 5 ? 'Descoperă proiectele' : 'Mergi la etapa următoare'
-    );
-    if (!scene) {
-      $('.poster').classList.toggle('full', active === 5);
-      $('.poster').src =
-        'media/' + (active === 5 ? 'interior' : active === 0 ? 'plan' : 'step-' + active) + '.webp';
-      $('.art').style.setProperty('--shade', active === 5 ? 1 : 0);
-    }
-  }
-  const from = p - (boundaries[index - 1] ?? -1),
-    to = (boundaries[index] ?? 2) - p;
-  const alpha = motion.matches ? 1 : clamp(Math.min(from, to) / 0.016);
-  chapters[index].style.opacity = alpha;
-  chapters[index].style.transform = 'translateY(' + (from < to ? 1 : -1) * (1 - alpha) * 14 + 'px)';
-}
-let previous = 0;
-function tick(now) {
+let lastT = -1;
+function render() {
   pending = 0;
-  const delta = target - position;
-  const dt = Math.min(130, Math.max(8, now - previous));
-  previous = now;
-  position = Math.abs(delta) < 0.00012 ? target : position + delta * (1 - Math.exp(-dt / 62));
-  render(position);
-  if (position !== target) request();
+  if (!scene || !end) return;
+  const t = 0.3 * clamp(window.scrollY / end);
+  scene.frame(t);
+  lastT = t;
+  const i = t < 0.1 ? 0 : t < 0.2 ? 1 : 2;
+  $('#current').textContent = String(Math.floor(t * 100 + 0.000001)).padStart(2, '0') + '%';
+  steps.forEach((b, n) => b.style.setProperty('--fill', clamp(10 * t - n)));
+  $('.scroll').setAttribute('aria-label', t >= 0.3 ? 'Descoperă proiectele' : 'Mergi la etapa următoare');
+  $('.scroll span+span').textContent = t >= 0.3 ? 'Descoperă proiectele' : 'Derulează pentru a construi';
+  if (i !== last) {
+    last = active = i;
+    chapters.forEach((c, n) => {
+      c.classList.toggle('show', n === i);
+      c.style.visibility = n === i ? 'visible' : 'hidden';
+      c.setAttribute('aria-hidden', n !== i);
+      if (i === n) steps[n].setAttribute('aria-current', 'step');
+      else steps[n].removeAttribute('aria-current');
+    });
+    $('.sheet').innerHTML = '<span>Planșa A–0' + (i + 1) + '</span><span>' + sheets[i] + '</span>';
+  }
+  const amount = motion.matches
+    ? 1
+    : 0.4 + 0.6 * clamp(Math.min(Math.abs(t - 0.1), Math.abs(t - 0.2)) / 0.007);
+  chapters[i].style.opacity = amount;
 }
 function request() {
-  if (!pending) pending = requestAnimationFrame(tick);
+  if (!pending) pending = requestAnimationFrame(render);
 }
 function scroll() {
   const region =
@@ -128,50 +102,42 @@ function scroll() {
     region.setAttribute('aria-current', 'location');
   }
   header.classList.toggle('solid', scrollY > end + 6);
-  if (scene && !motion.matches && end) {
-    target = clamp(scrollY / end);
-    if (position !== target) request();
-  }
+  if (scene && (scrollY <= end || lastT !== 0.3)) request();
 }
 function resize() {
   scene?.resize();
+  lastT = -1;
   end = section.offsetHeight - $('.stage').offsetHeight;
   scroll();
-  position = target;
-  request();
-}
-function setup() {
-  document.documentElement.classList.toggle('enhanced', !!scene && !motion.matches);
-  last = -1;
-  resize();
 }
 window.addEventListener('scroll', scroll, { passive: true });
 window.addEventListener('resize', resize);
-motion.addEventListener('change', () => {
-  if (!motion.matches && !scene) {
-    all('.art canvas,.room').forEach((c) => c.style.removeProperty('visibility'));
-    init();
-  } else setup();
-});
-function fallback() {
+function unavailable() {
   scene = null;
-  document.documentElement.classList.remove('ready');
-  all('.art canvas,.room').forEach((c) => (c.style.visibility = 'hidden'));
-  setup();
+  document.documentElement.classList.remove('enhanced');
+  $('.timeline').hidden = true;
+  $('.timeline').style.display = 'none';
+  $('.sheet').style.display = 'none';
+  $('.scroll span+span').textContent = 'Descoperă proiectele';
+  $('.art').style.display = 'none';
+  chapters.forEach((c, i) => {
+    c.style.visibility = i === 0 ? 'visible' : 'hidden';
+    c.style.opacity = i === 0 ? 1 : 0;
+  });
+  $('.chapter .eyebrow').textContent = 'Vizualizarea 3D necesită WebGL 2';
+  resize();
 }
-$('#model').addEventListener('webglcontextlost', fallback);
+$('#model').addEventListener('webglcontextlost', unavailable);
 async function init() {
   try {
-    if (!window.WebGL2RenderingContext || motion.matches) return fallback();
-    const { film } = await import('./film.js');
-    scene = film(request);
-    setup();
-    render(position);
-    document.documentElement.classList.add('ready');
+    const { film } = await import('./film.js?v=30a');
+    scene = film();
+    document.documentElement.classList.add('enhanced');
+    resize();
     document.fonts.ready.then(request);
   } catch (e) {
-    console.warn('Vizualizare statică', e);
-    fallback();
+    console.warn('WebGL 2', e);
+    unavailable();
   }
 }
 init();
