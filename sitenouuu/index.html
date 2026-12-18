@@ -25,7 +25,7 @@
       crossorigin
       href="../sitenou/fonts/newsreader-latin-wght-italic.woff2"
     />
-    <link rel="stylesheet" href="styles.css?v=office3" />
+    <link rel="stylesheet" href="styles.css?v=polish4" />
     <link rel="stylesheet" href="../sitenou/quote.css" />
     <link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="../sitenou/vendor/three.js?v=30a" />
     <noscript
@@ -37,7 +37,7 @@
       </style></noscript
     >
   </head>
-  <body>
+  <body class="home" id="top">
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="arrow" viewBox="0 0 24 24">
         <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="1.4" />
@@ -53,9 +53,9 @@
       >
       <nav id="meniu" aria-label="Navigare principală">
         <a href="#proces" aria-current="location">Proces</a><a href="#proiecte">Proiecte</a
-        ><a href="#servicii">Servicii</a><a href="#contact">Contact</a>
+        ><a href="#servicii">Servicii</a><a href="#despre">Despre noi</a><a href="#contact">Contact</a>
       </nav>
-      <a href="../contact/" class="action" data-quote
+      <a href="contact/" class="action" data-quote
         >Cere o ofertă <svg aria-hidden="true"><use href="#arrow" /></svg
       ></a>
       <button class="menu" aria-controls="meniu" aria-expanded="false" aria-label="Deschide meniul">
@@ -69,7 +69,7 @@
             <canvas id="site"></canvas>
             <canvas id="model"></canvas>
           </div>
-          <div class="copy">
+          <a class="skip-animation" href="#proiecte"><span>Sari peste animație</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5l7 7-7 7m8-14 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="copy">
             <div class="chapter">
               <span class="eyebrow">Construcții și renovări</span>
               <h1>De la plan<br />la <em>realitate.</em></h1>
@@ -132,7 +132,7 @@
           </p>
         </div>
         <div class="projects">
-          <a class="project" href="../proiecte/grenoble-oficiu.html">
+          <a class="project" href="proiecte/grenoble-oficiu.html">
             <div>
               <img
                 src="../sitenou/media/grenoble.webp"
@@ -145,7 +145,7 @@
             </h3>
             <p>Renovare de birouri · Lucrări în curs la data fotografiei</p>
           </a>
-          <a class="project" href="../proiecte/imonna-grup.html">
+          <a class="project" href="proiecte/imonna-grup.html">
             <div>
               <img
                 src="../assets/images/projects/imona-feredeului/02.webp"
@@ -158,7 +158,7 @@
             </h3>
             <p>Turnare și finisare mecanizată a betonului</p>
           </a>
-          <a class="project" href="../proiecte/port-mall-demolari.html">
+          <a class="project" href="proiecte/port-mall-demolari.html">
             <div>
               <img
                 src="../assets/images/projects/port-mall-demolition/04.webp"
@@ -171,7 +171,7 @@
             </h3>
             <p>Demolare și demontare</p>
           </a>
-          <a class="inline" href="../proiecte/"
+          <a class="inline" href="proiecte/"
             >Toate proiectele <svg aria-hidden="true"><use href="#arrow" /></svg
           ></a>
         </div>
@@ -182,18 +182,18 @@
           <h2>Ce <em>facem.</em></h2>
         </div>
         <div class="services">
-          <a href="../servicii/fundatii-structuri.html">Fundații și structuri</a>
-          <a href="../servicii/case-la-cheie.html">Case la cheie</a>
-          <a href="../servicii/renovari.html">Renovări și finisaje</a>
-          <a href="../servicii/beton-platforme.html">Beton și platforme</a>
-          <a href="../servicii/drumuri-amenajari.html">Drumuri și amenajări</a>
-          <a href="../servicii/demolari.html">Demolări</a>
+          <a href="servicii/fundatii-structuri.html">Fundații și structuri</a>
+          <a href="servicii/case-la-cheie.html">Case la cheie</a>
+          <a href="servicii/renovari.html">Renovări și finisaje</a>
+          <a href="servicii/beton-platforme.html">Beton și platforme</a>
+          <a href="servicii/drumuri-amenajari.html">Drumuri și amenajări</a>
+          <a href="servicii/demolari.html">Demolări</a>
         </div>
       </section>
-      <section id="contact" class="panel">
+      <section id="despre" class="panel about-panel"><div class="about-copy"><span class="eyebrow">Compania</span><h2>Claritate.<br/><em>Execuție.</em></h2><p>Condr Grup este o companie de construcții din Vatra, Republica Moldova. Lucrăm pentru persoane fizice, companii și parteneri care au nevoie de o echipă practică în teren.</p><a class="inline" href="despre/">Despre companie <svg aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="about-media"><img src="/assets/images/selected/structura-acoperis.webp" alt="Structură de acoperiș din portofoliul Condr Grup" loading="lazy" decoding="async"><span class="media-index">CONDR GRUP / EXECUȚIE</span></div></section><section id="metoda" class="panel method-panel"><div class="section-intro"><div><span class="eyebrow">Metoda noastră</span><h2>De la idee<br/>la <em>lucrare.</em></h2></div><p>Fiecare proiect începe cu clarificarea scopului, a cantităților și a condițiilor din teren.</p></div><div class="method-grid"><article><span>01 / DISCUTĂM</span><h3>Înțelegem proiectul.</h3><p>Stabilim ce trebuie executat și ce informații mai sunt necesare.</p></article><article><span>02 / EVALUĂM</span><h3>Verificăm condițiile.</h3><p>Clarificăm locația, volumul, accesul și termenele.</p></article><article><span>03 / OFERTĂM</span><h3>Definim etapele.</h3><p>Agreăm scopul, oferta și responsabilitățile înainte de mobilizare.</p></article><article><span>04 / EXECUTĂM</span><h3>Construim organizat.</h3><p>Coordonăm lucrările conform planului convenit.</p></article></div><a class="inline" href="b2b/">Colaborare pentru companii <svg aria-hidden="true"><use href="#arrow"/></svg></a></section><section id="contact" class="panel">
         <span class="eyebrow">Contact</span>
         <h2>Ce construim<br /><em>împreună?</em></h2>
-        <a class="action" href="../contact/" data-quote
+        <a class="action" href="contact/" data-quote
           >Cere o ofertă <svg aria-hidden="true"><use href="#arrow" /></svg
         ></a>
         <address>
@@ -203,11 +203,8 @@
         </address>
       </section>
     </main>
-    <footer>
-      <span>© 2026 Condr Grup</span><a href="../confidentialitate.html">Confidențialitate</a
-      ><a href="#proces">Înapoi sus ↑</a>
-    </footer>
-    <script type="module" src="page.js?v=office3"></script>
-    <script type="module" src="../sitenou/quote.js"></script>
+    <footer class="site-footer"><div class="foot-brand"><a href="/sitenouuu/" class="logo"><svg aria-hidden="true"><use href="#brand"/></svg><span>CONDR <b>GRUP</b></span></a><p>Construcții și renovări · Republica Moldova</p></div><div class="foot-links"><a href="servicii/">Servicii</a><a href="proiecte/">Proiecte</a><a href="despre/">Despre noi</a><a href="b2b/">Colaborare B2B</a><a href="recenzii/">Recenzii</a><a href="contact/">Contact</a></div><div class="foot-contact"><a href="tel:+37369069195">+373 69 069 195</a><a href="mailto:condru01@gmail.com">condru01@gmail.com</a><p>Alexandru cel Bun 17A, Vatra</p></div><div class="foot-bottom"><span>© 2026 Condr Grup</span><a href="confidentialitate.html">Confidențialitate</a><a href="#proces">Înapoi sus ↑</a></div></footer>
+    <script type="module" src="page.js?v=polish4"></script><script defer src="ui.js?v=polish4"></script>
+    <script type="module" src="quote.js?v=polish4"></script>
   </body>
 </html>

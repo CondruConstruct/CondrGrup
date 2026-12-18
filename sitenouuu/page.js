@@ -56,8 +56,9 @@ all('a[href^="#"]').forEach((a) =>
       element = $(selector);
     if (!element) return;
     e.preventDefault();
-    element.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth' });
-    if (a.classList.contains('skip')) {
+    const bypass=a.classList.contains('skip-animation')||a.classList.contains('skip')||(scrollY<end-2&&element!==section);
+    element.scrollIntoView({ behavior: motion.matches||bypass ? 'instant' : 'smooth' });
+    if (a.classList.contains('skip')||a.classList.contains('skip-animation')) {
       element.tabIndex = -1;
       element.focus({ preventScroll: true });
     }
@@ -69,29 +70,44 @@ function render() {
   pending = 0;
   if (!scene || !end) return;
   const t = clamp(window.scrollY / end);
-  scene.frame(t);
+  if(t!==lastT) scene.frame(t);
   lastT = t;
   let i=0; while(i<stops.length-1 && t>=boundaries[i+1]) i++;
   $('.stage').classList.toggle('interior',t>.82);
   $('#current').textContent = String(Math.floor(t * 100 + 0.000001)).padStart(2, '0') + '%';
   steps.forEach((b, n) => b.style.setProperty('--fill', clamp((t-boundaries[n])/(boundaries[n+1]-boundaries[n]))));
+  $('.skip-animation').hidden=t>=.999;
   $('.scroll').setAttribute('aria-label', t >= 1 ? 'Descoperă proiectele' : 'Mergi la etapa următoare');
   $('.scroll span+span').textContent = t >= 1 ? 'Descoperă proiectele' : 'Derulează pentru a construi';
   if (i !== last) {
     last = active = i;
-    chapters.forEach((c, n) => {
-      c.classList.toggle('show', n === i);
-      c.style.visibility = n === i ? 'visible' : 'hidden';
-      c.setAttribute('aria-hidden', n !== i);
-      if (i === n) steps[n].setAttribute('aria-current', 'step');
+    chapters.forEach((c,n)=>{
+      const isActive=n===i;
+      c.classList.toggle('show',isActive);
+      c.setAttribute('aria-hidden',String(!isActive));
+      c.inert=!isActive;
+      if(isActive)steps[n].setAttribute('aria-current','step');
       else steps[n].removeAttribute('aria-current');
     });
     $('.sheet').innerHTML = '<span>Planșa A–0' + (i + 1) + '</span><span>' + sheets[i] + '</span>';
   }
-  const amount = motion.matches
-    ? 1
-    : 0.4 + 0.6 * clamp(Math.min(...boundaries.slice(1,-1).map(x=>Math.abs(t-x))) / 0.007);
-  chapters[i].style.opacity = amount;
+  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+  chapters.forEach((c,n)=>{
+    const low=boundaries[n],high=boundaries[n+1];
+    const windowIn=Math.min(.024,(high-low)*.29),windowOut=Math.min(.022,(high-low)*.27);
+    let visible=false;
+    [...c.children].forEach((el,k)=>{
+      const shift=Math.min(k,3)*.002;
+      const entering=n===0?1:smooth((t-low+.004-shift)/windowIn);
+      const leaving=n===chapters.length-1?1:1-smooth((t-high+windowOut-shift)/windowOut);
+      const alpha=entering*leaving;
+      if(alpha>.001)visible=true;
+      el.style.setProperty('--chapter-opacity',alpha.toFixed(4));
+      el.style.setProperty('--chapter-y',((1-entering)*24-(1-leaving)*20).toFixed(2)+'px');
+      el.style.setProperty('--chapter-blur',((1-alpha)*1.6).toFixed(2)+'px');
+    });
+    c.style.visibility=visible?'visible':'hidden';
+  });
 }
 function request() {
   if (!pending) pending = requestAnimationFrame(render);
@@ -123,17 +139,20 @@ function unavailable(reason) {
   $('.scroll span+span').textContent = 'Descoperă proiectele';
   $('.art').style.display = 'none';
   chapters.forEach((c, i) => {
+    c.inert=i!==0;
     c.style.visibility = i === 0 ? 'visible' : 'hidden';
     c.style.opacity = i === 0 ? 1 : 0;
   });
-  $('.chapter .eyebrow').textContent = 'Vizualizarea 3D nu este disponibilă';
+  $('.skip-animation').hidden=true;
   resize();
 }
 $('#model').addEventListener('webglcontextlost', e=>{e.preventDefault();unavailable(e);});
 async function init() {
+  if(motion.matches){unavailable();return;}
   try {
     const { film } = await import('./film.js?v=office3');
     scene = film();
+    $('.stage').classList.add('scene-ready');
     document.documentElement.classList.add('enhanced');
     resize();
     document.fonts.ready.then(request);
