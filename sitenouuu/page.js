@@ -71,7 +71,7 @@ function render() {
   const t = clamp(window.scrollY / end);
   scene.frame(t);
   lastT = t;
-  const i = Math.min(stops.length-1,boundaries.findLastIndex(x=>t>=x));
+  let i=0; while(i<stops.length-1 && t>=boundaries[i+1]) i++;
   $('.stage').classList.toggle('interior',t>.83);
   $('#current').textContent = String(Math.floor(t * 100 + 0.000001)).padStart(2, '0') + '%';
   steps.forEach((b, n) => b.style.setProperty('--fill', clamp((t-boundaries[n])/(boundaries[n+1]-boundaries[n]))));
@@ -114,7 +114,7 @@ function resize() {
 }
 window.addEventListener('scroll', scroll, { passive: true });
 window.addEventListener('resize', resize);
-function unavailable() {
+function unavailable(reason) {
   scene = null;
   document.documentElement.classList.remove('enhanced');
   $('.timeline').hidden = true;
@@ -126,13 +126,13 @@ function unavailable() {
     c.style.visibility = i === 0 ? 'visible' : 'hidden';
     c.style.opacity = i === 0 ? 1 : 0;
   });
-  $('.chapter .eyebrow').textContent = 'Vizualizarea 3D necesită WebGL 2';
+  $('.chapter .eyebrow').textContent = 'Vizualizarea 3D nu este disponibilă';
   resize();
 }
-$('#model').addEventListener('webglcontextlost', unavailable);
+$('#model').addEventListener('webglcontextlost', e=>{e.preventDefault();unavailable(e);});
 async function init() {
   try {
-    const { film } = await import('./film.js?v=30a');
+    const { film } = await import('./film.js?v=fix1');
     scene = film();
     document.documentElement.classList.add('enhanced');
     resize();

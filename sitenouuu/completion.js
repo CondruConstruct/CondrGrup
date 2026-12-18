@@ -4,6 +4,11 @@ import {ease} from '../sitenou/building.js?v=30a';
 // All geometry, including the final interior, exists in the same world.
 export function completion(scene) {
   const group=new T.Group(); group.name='Full building and interior'; scene.add(group);
+  const leafGeo=new T.BufferGeometry();
+  const vertices=[],indices=[];
+  for(let j=0;j<=8;j++){const phi=Math.PI*j/8;for(let i=0;i<=12;i++){const theta=2*Math.PI*i/12;vertices.push(.20*Math.sin(phi)*Math.cos(theta),.20*Math.cos(phi),.20*Math.sin(phi)*Math.sin(theta));}}
+  for(let j=0;j<8;j++)for(let i=0;i<12;i++){const a=j*13+i,b=a+13;indices.push(a,a+1,b,a+1,b+1,b);}
+  leafGeo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));leafGeo.setIndex(indices);leafGeo.computeVertexNormals();
   const cube=new T.BoxGeometry(), parts=[], fronts=[], xs=[-7,-2.65,2.65,7], zs=[-4,0,3.85];
   const materials={};
   const colors={concrete:0xc3b8a8, brick:0xa78066, stone:0xd9cdbb, frame:0x403d39, metal:0xaaa9a5, plaster:0xe7e2d6, wood:0x9e7550, oak:0xc0a17e, dark:0x393732, fabric:0xada89a, cushion:0xe6d9c8, wire:0x9e513a, water:0x627d86, tile:0xbeb7ab, light:0xf6d9a2, soil:0x655d50, plant:0x55694a};
@@ -115,11 +120,11 @@ export function completion(scene) {
   rod('wood',7.48,y+.4,.67,7.48,y+1.24,.67,.045,.88,.91);
   for(let i=0;i<9;i++){
     const angle=i*2.399;
-    const m=new T.Mesh(new T.SphereGeometry(.20,9,7),materials.plant);
+    const m=new T.Mesh(leafGeo,materials.plant);
     m.position.set(7.48+Math.cos(angle)*.24,y+1.07+i*.05,.67+Math.sin(angle)*.24);m.scale.set(.8,1.3,.52);
     group.add(m); parts.push({m,a:.89+i*.002,b:.92+i*.002,leaf:true,scale:m.scale.clone()});
   }
-  const lamp=new T.PointLight(0xffd8a4,12,9,2);lamp.position.set(5.3,y+2.62,2.1);scene.add(lamp);
+  const lamp=new T.DirectionalLight(0xffd8a4,0);lamp.position.set(5.3,y+2.62,2.1);lamp.target.position.set(5.3,y+.2,1.2);scene.add(lamp,lamp.target);
   function update(t){
     group.visible=t>.30;
     const cut=ease(.585,.665,t);
@@ -135,7 +140,7 @@ export function completion(scene) {
       p.m.scale.set(w,h,d);p.m.position.set(p.x+(w-p.w)/2,p.y+(h-p.h)/2,p.z+(d-p.d)/2);
       p.m.castShadow=p.k!=='glass'&&(!p.front||cut<.15);
     }
-    lamp.intensity=16*ease(.78,.93,t);
+    lamp.intensity=.85*ease(.78,.93,t);
   }
   update(0);return update;
 }

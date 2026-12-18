@@ -1,5 +1,5 @@
 import * as T from '../sitenou/vendor/three.js?v=30a';
-import { completion } from './completion.js';
+import { completion } from './completion.js?v=fix1';
 import { architecture, ease } from '../sitenou/building.js?v=30a';
 import { createPlan } from '../sitenou/plan.js?v=30a';
 import { drafting } from '../sitenou/drawing.js?v=30a';
