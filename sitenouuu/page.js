@@ -9,7 +9,7 @@ const chapters = all('.chapter'),
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const stops = [0, 0.15, 0.26, 0.39, 0.54, 0.67, 0.79, 1];
 const boundaries = [0, .10, .20, .30, .495, .60, .75, .92, 1];
-const sheets = ['Plan parter','Fundație','Structură','Etajele 2–3','Fațadă','Instalații','Finisaje','Interior'];
+const sheets = ['Plan parter','Fundație','Structură','Etajele 2–3','Fațadă','Instalații','Finisaje','Birou open-space'];
 let active = 0,
   last = -1,
   scene,
@@ -72,7 +72,7 @@ function render() {
   scene.frame(t);
   lastT = t;
   let i=0; while(i<stops.length-1 && t>=boundaries[i+1]) i++;
-  $('.stage').classList.toggle('interior',t>.83);
+  $('.stage').classList.toggle('interior',t>.82);
   $('#current').textContent = String(Math.floor(t * 100 + 0.000001)).padStart(2, '0') + '%';
   steps.forEach((b, n) => b.style.setProperty('--fill', clamp((t-boundaries[n])/(boundaries[n+1]-boundaries[n]))));
   $('.scroll').setAttribute('aria-label', t >= 1 ? 'Descoperă proiectele' : 'Mergi la etapa următoare');
@@ -132,7 +132,7 @@ function unavailable(reason) {
 $('#model').addEventListener('webglcontextlost', e=>{e.preventDefault();unavailable(e);});
 async function init() {
   try {
-    const { film } = await import('./film.js?v=fix1');
+    const { film } = await import('./film.js?v=office3');
     scene = film();
     document.documentElement.classList.add('enhanced');
     resize();

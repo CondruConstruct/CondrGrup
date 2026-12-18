@@ -74,7 +74,7 @@ export function completion(scene) {
   // Drywall systems: tracks, studs, then board skins. Keep other bays visible.
   bases.forEach((y,l)=>{
     const a=.615+l*.014;
-    for(const x of [-2.65,2.65]){
+    for(const x of (l===2?[-6.8]:[-2.65,2.65])){
       box('metal',x,y+.035,1.94,.12,.07,6.0,a,a+.014,'z');
       box('metal',x,y+2.8,1.94,.12,.065,6.0,a+.004,a+.018,'z');
       for(let j=0;j<11;j++)box('metal',x,y+1.42,-.9+j*.55,.10,2.76,.046,a+.009+j*.0013,a+.028+j*.001,'y');
@@ -88,47 +88,96 @@ export function completion(scene) {
       rod('wire',x,y+2.6,-3.9,x,y+2.6,2.9,.025,.691+l*.009,.719+l*.009);
       rod('water',-6.3+j*.15,y+.2,3.5,-6.3+j*.15,y+2.4,3.5,.045,.68+l*.01,.717+l*.01);
     }
-    for(let i=0;i<6;i++)for(let j=0;j<6;j++)box('tile',-1.98+i*.62,y+.021,-3.5+j*.62,.61,.043,.61,.714+(i+j)*.0018+l*.009,.736+(i+j)*.0018+l*.009,'x');
+    if(l!==2)for(let i=0;i<6;i++)for(let j=0;j<6;j++)box('tile',-1.98+i*.62,y+.021,-3.5+j*.62,.61,.043,.61,.714+(i+j)*.0018+l*.009,.736+(i+j)*.0018+l*.009,'x');
   });
-  // The upper-front-right bay is the actual room the camera enters.
-  const y=bases[2],a=.75;
-  box('plaster',5.3,y+1.43,-.14,5.25,2.86,.12,a,a+.038,'x');
-  box('plaster',7.86,y+1.43,2.52,.12,2.86,5.1,a,a+.039,'z');
-  box('plaster',2.74,y+1.43,2.5,.09,2.86,5.12,a,a+.04,'z');
-  for(let i=0;i<20;i++)box('oak',2.86+i*.25,y+.044,2.5,.244,.055,5.12,a+.008+i*.001,a+.034+i*.001,'z');
-  box('plaster',5.3,y+2.83,2.5,5.12,.11,5.15,.775,.81,'z');
-  for(let i=0;i<5;i++)box('light',3.25+i*.95,y+2.762,.45,.24,.026,.045,.79+i*.003,.815+i*.003,'x');
-  // Recessed slat wall, TV and cabinet.
-  for(let i=0;i<24;i++)box('wood',3.02+i*.19,y+1.42,-.055,.123,2.76,.055,.795+i*.001,.825+i*.001,'y');
-  box('dark',5.28,y+1.71,.012,2.35,1.27,.075,.825,.846,'x');
-  box('frame',5.28,y+1.71,.058,2.25,1.17,.022,.837,.854,'x');
-  box('wood',5.28,y+.37,.37,3.0,.55,.63,.824,.852,'x');
-  for(const x of [4.28,5.28,6.28])box('oak',x,y+.37,.701,.96,.49,.03,.841,.866,'x');
-  // Sofa faces the media wall, with cushions, separate upholstered components.
-  box('fabric',5.3,y+.26,3.62,3.44,.39,.99,.839,.866,'x');
-  box('fabric',5.3,y+.65,4.02,3.44,.85,.28,.847,.875,'x');
-  for(const x of [3.65,6.95])box('fabric',x,y+.57,3.58,.22,.65,1.05,.85,.88,'y');
-  for(let i=0;i<3;i++){
-    const x=4.22+i*1.08;
-    box('cushion',x,y+.49,3.56,1.02,.16,.75,.859+i*.003,.884+i*.003,'x');
-    box('cushion',x,y+.81,3.88,1.01,.48,.18,.861+i*.003,.888+i*.003,'y');
+
+  // Full top-floor office: approximately 120 m² of open working area,
+  // a central circulation axis, meeting room and reception/lounge.
+  const y=bases[2],a=.743;
+  function fixed(k,x,yy,z,w,h,d,s=.80,e=.86,axis='y'){return box(k,x,y+yy,z,w,h,d,s,e,axis);}
+  // Continuous oak flooring and a bright acoustic ceiling, no residential partitions.
+  for(let i=0;i<51;i++)fixed('oak',-7.75+i*.307,.038,0,.30,.045,10.05,a+i*.0006,a+.024+i*.0006,'z');
+  fixed('plaster',0,2.88,0,15.72,.10,10.05,.763,.808,'x');
+  fixed('plaster',0,1.45,-4.96,15.7,2.9,.08,.748,.791,'x');
+  fixed('plaster',7.86,1.45,0,.09,2.9,9.9,.75,.789,'z');
+  // Suspended ceiling bands, black acoustic baffles, and integrated linear LEDs.
+  for(let i=0;i<16;i++)fixed('wood',-7.4+i*.95,2.79,-3.0,.10,.12,2.8,.795+i*.0008,.826+i*.0008,'z');
+  for(const z of [-3.5,-.8,2.6])for(const x of [-3.8,1.2,5.9]){
+    fixed('frame',x,2.78,z,3.3,.065,.105,.802,.835,'x');
+    fixed('light',x,2.742,z,3.12,.018,.065,.824,.855,'x');
   }
-  box('fabric',5.28,y+.081,2.18,3.5,.023,2.65,.826,.86,'z');
-  box('wood',5.2,y+.47,2.05,1.55,.105,.8,.87,.9,'x');
-  for(const dx of [-.62,.62])for(const dz of [-.29,.29])box('dark',5.2+dx,y+.26,2.05+dz,.07,.41,.07,.856,.883);
-  box('stone',7.48,y+.23,.67,.48,.38,.48,.867,.895);
-  rod('wood',7.48,y+.4,.67,7.48,y+1.24,.67,.045,.88,.91);
-  for(let i=0;i<9;i++){
-    const angle=i*2.399;
-    const m=new T.Mesh(leafGeo,materials.plant);
-    m.position.set(7.48+Math.cos(angle)*.24,y+1.07+i*.05,.67+Math.sin(angle)*.24);m.scale.set(.8,1.3,.52);
-    group.add(m); parts.push({m,a:.89+i*.002,b:.92+i*.002,leaf:true,scale:m.scale.clone()});
+  // Open-plan desks: 12 stations in three shared islands with generous aisles.
+  function desk(x,z,i){
+    const s=.817+i*.002;
+    fixed('oak',x,.75,z,2.8,.065,1.45,s,s+.023,'x');
+    for(const dx of [-1.28,1.28])for(const dz of [-.60,.60])
+      fixed('frame',x+dx,.37,z+dz,.055,.73,.055,s-.007,s+.014);
+    fixed('fabric',x,.93,z,2.64,.29,.055,s+.016,s+.043,'x');
+    for(const dx of [-.69,.69])for(const sign of [-1,1]){
+      const xx=x+dx,zz=z+sign*.39,cz=z+sign*1.18;
+      fixed('frame',xx,.98,zz,.056,.32,.055,s+.025,s+.051);
+      fixed('dark',xx,1.14,zz,.59,.35,.047,s+.034,s+.060,'x');
+      fixed('metal',xx,1.14,zz+sign*.025,.54,.30,.008,s+.039,s+.064,'x');
+      fixed('dark',xx,.795,z+sign*.60,.36,.018,.15,s+.042,s+.064,'x');
+      fixed('plaster',xx+.30,.797,z+sign*.55,.07,.022,.11,s+.043,s+.065);
+      // Ergonomic chair: seat, back, arms, pedestal and five-spoke base.
+      fixed('fabric',xx,.47,cz,.51,.12,.49,s+.031,s+.06,'x');
+      fixed('frame',xx,.77,cz+sign*.22,.49,.53,.078,s+.038,s+.067);
+      fixed('fabric',xx,.79,cz+sign*.172,.44,.45,.045,s+.043,s+.070);
+      fixed('metal',xx,.25,cz,.065,.40,.065,s+.03,s+.057);
+      for(const side of [-1,1]){
+        fixed('frame',xx+side*.255,.65,cz,.05,.26,.055,s+.04,s+.068);
+        fixed('frame',xx+side*.255,.78,cz,.065,.045,.29,s+.045,s+.07,'z');
+      }
+      for(let j=0;j<5;j++){const angle=j*Math.PI*2/5,ex=xx+.31*Math.cos(angle),ez=cz+.31*Math.sin(angle);
+        rod('frame',xx,y+.08,cz,ex,y+.08,ez,.022,s+.035,s+.062);
+        fixed('dark',ex,.044,ez,.075,.075,.065,s+.047,s+.073);
+      }
+    }
   }
-  const lamp=new T.DirectionalLight(0xffd8a4,0);lamp.position.set(5.3,y+2.62,2.1);lamp.target.position.set(5.3,y+.2,1.2);scene.add(lamp,lamp.target);
+  desk(4.70,-1.85,0);desk(.45,-1.85,1);desk(-3.75,-1.85,2);
+  // Separate glass meeting zone on the far left, with open circulation at its entrance.
+  fixed('frame',-4.95,1.36,1.0,.07,2.72,3.0,.79,.827,'z');
+  fixed('glass',-4.93,1.36,1.0,.025,2.62,2.92,.815,.849,'z');
+  for(const z of [-.47,1,2.47])fixed('frame',-4.95,1.36,z,.065,2.72,.055,.803,.839);
+  fixed('oak',-6.53,.76,2.55,2.15,.075,1.22,.833,.865,'x');
+  for(const x of [-7.3,-5.76])fixed('dark',x,.37,2.55,.12,.73,.70,.82,.855);
+  for(const z of [1.57,3.53])for(const x of [-7.02,-6.02]){
+    fixed('fabric',x,.48,z,.49,.12,.49,.85,.887,'x');
+    fixed('frame',x,.78,z+(z>2.55?.21:-.21),.49,.48,.065,.855,.89);
+    fixed('metal',x,.25,z,.065,.42,.065,.84,.88);
+  }
+  // Warm reception/lounge area beside the panoramic windows.
+  fixed('fabric',-.1,.27,3.82,2.8,.40,.83,.845,.878,'x');
+  fixed('fabric',-.1,.67,4.13,2.8,.83,.24,.854,.887,'x');
+  for(const x of [-1.40,1.20])fixed('fabric',x,.57,3.82,.19,.65,.9,.86,.893);
+  for(let i=0;i<3;i++)fixed('cushion',-1.01+i*.90,.51,3.76,.85,.13,.68,.865+i*.003,.896+i*.003,'x');
+  fixed('fabric',-.1,.07,2.9,3.5,.026,2.30,.831,.86,'x');
+  fixed('stone',-.1,.44,2.64,1.35,.085,.72,.873,.906,'x');
+  for(const x of [-.58,.38])fixed('dark',x,.23,2.64,.10,.42,.51,.86,.897);
+  // A long storage / coffee wall in the distance, with a marble worktop and wood slats.
+  for(let i=0;i<12;i++)fixed('wood',-5.9+i*.48,1.44,-4.84,.16,2.78,.065,.783+i*.002,.825+i*.002);
+  fixed('wood',-.25,.48,-4.52,4.6,.92,.67,.824,.86,'x');
+  fixed('stone',-.25,.965,-4.52,4.65,.06,.74,.84,.872,'x');
+  for(let i=0;i<7;i++)fixed('oak',-2.24+i*.65,.50,-4.17,.62,.84,.026,.84+i*.002,.874+i*.002);
+  fixed('dark',1.20,1.15,-4.51,.40,.32,.36,.87,.90);
+  // Real geometry plants, planters and foliage add life without textures or images.
+  for(const [n,px,pz] of [[0,7.15,3.70],[1,-3.18,4.25],[2,7.20,-4.04],[3,-4.05,-4.02]]){
+    fixed('stone',px,.29,pz,.48,.49,.48,.85+n*.003,.891+n*.003);
+    fixed('soil',px,.54,pz,.43,.035,.43,.865,.897);
+    rod('wood',px,y+.52,pz,px,y+1.65,pz,.035,.874,.914);
+    for(let i=0;i<14;i++){
+      const angle=i*2.399, m=new T.Mesh(leafGeo,materials.plant);
+      m.position.set(px+Math.cos(angle)*(.19+.02*(i%4)),y+1.18+i*.045,pz+Math.sin(angle)*(.19+.02*(i%4)));
+      m.scale.set(.9,1.4,.68);m.rotation.y=angle;group.add(m);
+      parts.push({m,a:.88+i*.002,b:.925+i*.002,leaf:true,scale:m.scale.clone()});
+    }
+  }
+  const lamp=new T.DirectionalLight(0xffe5c4,0);lamp.position.set(3.5,y+2.65,4.4);lamp.target.position.set(0,y+.2,-1.2);scene.add(lamp,lamp.target);
   function update(t){
     group.visible=t>.30;
     const cut=ease(.585,.665,t);
-    const pass=ease(.82,.895,t);
+    const pass=ease(.83,.945,t);
     for(const [k,m] of frontMats){m.opacity=(k==='glass'?.23:1)*(1-.88*cut)*(1-pass);m.depthWrite=cut<.05&&k!=='glass';}
     for(const p of parts){
       const q=ease(p.a,p.b,t);
@@ -140,7 +189,7 @@ export function completion(scene) {
       p.m.scale.set(w,h,d);p.m.position.set(p.x+(w-p.w)/2,p.y+(h-p.h)/2,p.z+(d-p.d)/2);
       p.m.castShadow=p.k!=='glass'&&(!p.front||cut<.15);
     }
-    lamp.intensity=.85*ease(.78,.93,t);
+    lamp.intensity=1.15*ease(.78,.93,t);
   }
   update(0);return update;
 }

@@ -276,7 +276,7 @@ address a:hover {
   height: 100svh;
 }
 .enhanced #proces {
-  height: 1220svh;
+  height: 1520svh;
 }
 .stage {
   background: var(--bg);
@@ -830,3 +830,9 @@ footer {
 @media(max-aspect-ratio:9/10){.stage.interior .art{mask-image:linear-gradient(to bottom,#000 7%,#000 49%,transparent 68%)}}
 .stage.interior #site{opacity:0}
 .chapter .inline{color:var(--metal)}
+
+/* Give the final architecture shot more room, without removing the copy. */
+.stage.interior .art{mask-image:linear-gradient(to right,transparent 0%,#0009 24%,#000 44%)}
+.stage.interior .copy{width:30%}
+.stage.interior .chapter h2{font-size:clamp(45px,min(5.4vw,9.6svh),110px)}
+@media(max-aspect-ratio:9/10){.stage.interior .art{mask-image:linear-gradient(to bottom,transparent 2%,#000 12%,#000 53%,transparent 70%)}.stage.interior .copy{width:88vw}.stage.interior .chapter h2{font-size:min(13vw,7.5svh)}}
