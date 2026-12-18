@@ -1,0 +1,2 @@
+# CONDR GRUP · full scroll preview
+Independent route /sitenouuu/. Reuses the existing original first-stage geometry and self-hosted Three.js as read-only dependencies. The new scene extends the first slab to three levels, cutaway, installation, finishing and a modeled interior. All progress is driven by scroll, reversible. Architectural model is illustrative only. No static images in the 3D sequence. Portfolio uses original photos. The main website and /sitenou/ are unchanged.

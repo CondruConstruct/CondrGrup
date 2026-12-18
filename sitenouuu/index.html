@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="theme-color" content="#141416" />
+    <title>Condr Grup — Construcții și renovări în Moldova</title>
+    <meta
+      name="description"
+      content="Urmărește etapele construcției, vezi lucrările echipei Condr Grup și cere o ofertă pentru proiectul tău."
+    />
+    <link rel="icon" href="../assets/icons/icon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="../sitenou/fonts/newsreader-latin-wght-normal.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="../sitenou/fonts/newsreader-latin-wght-italic.woff2"
+    />
+    <link rel="stylesheet" href="styles.css?v=30a" />
+    <link rel="stylesheet" href="../sitenou/quote.css" />
+    <link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="../sitenou/vendor/three.js?v=30a" />
+    <noscript
+      ><style>
+        .controls,
+        .menu {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="1.4" />
+      </symbol>
+      <symbol id="brand" viewBox="27 12 108 102">
+        <path fill="currentColor" d="M28 112 53 48h13L41 112zm25 0 31-82h13l-31 82zm30 0 37-98h13l-37 98z" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#proiecte">Sari la proiecte</a>
+    <header>
+      <a href="#proces" class="logo" aria-label="Condr Grup, început"
+        ><svg aria-hidden="true"><use href="#brand" /></svg><span>CONDR <b>GRUP</b></span></a
+      >
+      <nav id="meniu" aria-label="Navigare principală">
+        <a href="#proces" aria-current="location">Proces</a><a href="#proiecte">Proiecte</a
+        ><a href="#servicii">Servicii</a><a href="#contact">Contact</a>
+      </nav>
+      <a href="../contact/" class="action" data-quote
+        >Cere o ofertă <svg aria-hidden="true"><use href="#arrow" /></svg
+      ></a>
+      <button class="menu" aria-controls="meniu" aria-expanded="false" aria-label="Deschide meniul">
+        <i></i><i></i>
+      </button>
+    </header>
+    <main>
+      <section id="proces" aria-label="Etapele unei construcții">
+        <div class="stage">
+          <div class="art" aria-hidden="true">
+            <canvas id="site"></canvas>
+            <canvas id="model"></canvas>
+          </div>
+          <div class="copy">
+            <div class="chapter">
+              <span class="eyebrow">Construcții și renovări</span>
+              <h1>De la plan<br />la <em>realitate.</em></h1>
+              <p>
+                Construim și renovăm locuințe și spații comerciale în Chișinău și în toată Republica Moldova.
+              </p>
+            </div>
+            <div class="chapter">
+              <span class="eyebrow">Fundația</span>
+              <h2>Sub nivelul<br /><em>solului.</em></h2>
+              <p>Armăm și betonăm fundațiile, le legăm prin grinzi și turnăm placa de la parter.</p>
+            </div>
+            <div class="chapter">
+              <span class="eyebrow">Structura de rezistență</span>
+              <h2>Primul<br /><em>nivel.</em></h2>
+              <p>
+                Ridicăm stâlpii și pereții din beton armat. Grinzile susțin planșeul de deasupra parterului.
+              </p>
+            </div>
+
+            <div class="chapter"><span class="eyebrow">Structură · 02 / 03</span><h2>Construim<br/><em>în înălțime.</em></h2><p>Stâlpi, grinzi și planșee. Fiecare nivel se ridică pe măsură ce derulezi.</p></div>
+            <div class="chapter"><span class="eyebrow">Închideri și fațadă</span><h2>Clădirea<br/><em>prinde formă.</em></h2><p>Închideri exterioare, tâmplărie și detalii care definesc arhitectura.</p></div>
+            <div class="chapter"><span class="eyebrow">Compartimentări și instalații</span><h2>Dincolo de<br/><em>fațadă.</em></h2><p>Structuri de gips-carton, trasee electrice și sanitare, tavane și pardoseli.</p></div>
+            <div class="chapter"><span class="eyebrow">Finisaje interioare</span><h2>Detaliile<br/><em>fac diferența.</em></h2><p>De la suprafețe pregătite la un interior complet finisat.</p></div>
+            <div class="chapter"><span class="eyebrow">Predare · 100%</span><h2>De la plan<br/><em>la acasă.</em></h2><p>Construcții și finisaje realizate cu atenție la fiecare detaliu.</p><a class="inline" href="#proiecte">Descoperă lucrările noastre ↗</a></div>
+          </div>
+          <div class="controls">
+            <button class="scroll" aria-label="Mergi la etapa următoare">
+              <span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2v19m-7-7 7 7 7-7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                  /></svg></span
+              ><span>Derulează pentru a construi</span>
+            </button>
+            <div class="timeline" role="group" aria-label="Etape">
+              <span id="current">00%</span>
+              <div class="steps">
+                <button aria-label="Planul parterului" aria-current="step"></button>
+                <button aria-label="Fundația"></button><button aria-label="Primul nivel"></button><button aria-label="Etajele"></button><button aria-label="Fațada"></button><button aria-label="Instalațiile"></button><button aria-label="Finisajele"></button><button aria-label="Interiorul final"></button>
+              </div>
+              <span>100%</span>
+            </div>
+            <div class="sheet"><span>Planșa A–01</span><span>Plan parter</span></div>
+          </div>
+        </div>
+      </section>
+      <section id="proiecte" class="panel">
+        <div class="section-intro">
+          <div>
+            <span class="eyebrow">Portofoliu</span>
+            <h2>Proiecte <em>selectate.</em></h2>
+          </div>
+          <p>
+            Imagini de pe șantierele noastre din Chișinău, de la intervenții asupra structurii până la
+            finisaje interioare.
+          </p>
+        </div>
+        <div class="projects">
+          <a class="project" href="../proiecte/grenoble-oficiu.html">
+            <div>
+              <img
+                src="../sitenou/media/grenoble.webp"
+                loading="lazy"
+                alt="Lucrări la tavan și iluminat în oficiul de pe strada Grenoble"
+              />
+            </div>
+            <h3>
+              Oficiu pe str. Grenoble <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </h3>
+            <p>Renovare de birouri · Lucrări în curs la data fotografiei</p>
+          </a>
+          <a class="project" href="../proiecte/imonna-grup.html">
+            <div>
+              <img
+                src="../assets/images/projects/imona-feredeului/02.webp"
+                loading="lazy"
+                alt="Echipa toarnă beton în hala Imona Grup"
+              />
+            </div>
+            <h3>
+              Imona Grup <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </h3>
+            <p>Turnare și finisare mecanizată a betonului</p>
+          </a>
+          <a class="project" href="../proiecte/port-mall-demolari.html">
+            <div>
+              <img
+                src="../assets/images/projects/port-mall-demolition/04.webp"
+                loading="lazy"
+                alt="Demontarea elementelor exterioare la Port Mall"
+              />
+            </div>
+            <h3>
+              Port Mall <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </h3>
+            <p>Demolare și demontare</p>
+          </a>
+          <a class="inline" href="../proiecte/"
+            >Toate proiectele <svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="servicii" class="panel">
+        <div>
+          <span class="eyebrow">Servicii</span>
+          <h2>Ce <em>facem.</em></h2>
+        </div>
+        <div class="services">
+          <a href="../servicii/fundatii-structuri.html">Fundații și structuri</a>
+          <a href="../servicii/case-la-cheie.html">Case la cheie</a>
+          <a href="../servicii/renovari.html">Renovări și finisaje</a>
+          <a href="../servicii/beton-platforme.html">Beton și platforme</a>
+          <a href="../servicii/drumuri-amenajari.html">Drumuri și amenajări</a>
+          <a href="../servicii/demolari.html">Demolări</a>
+        </div>
+      </section>
+      <section id="contact" class="panel">
+        <span class="eyebrow">Contact</span>
+        <h2>Ce construim<br /><em>împreună?</em></h2>
+        <a class="action" href="../contact/" data-quote
+          >Cere o ofertă <svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+        <address>
+          <a href="tel:+37369069195">+373 69 069 195</a><a href="tel:+37368431905">+373 68 431 905</a>
+          <a href="mailto:condru01@gmail.com">condru01@gmail.com</a>
+          <p>Str. Alexandru cel Bun 17A<br />Vatra, Republica Moldova</p>
+        </address>
+      </section>
+    </main>
+    <footer>
+      <span>© 2026 Condr Grup</span><a href="../confidentialitate.html">Confidențialitate</a
+      ><a href="#proces">Înapoi sus ↑</a>
+    </footer>
+    <script type="module" src="page.js?v=30a"></script>
+    <script type="module" src="../sitenou/quote.js"></script>
+  </body>
+</html>

@@ -1,0 +1,145 @@
+const $ = (s) => document.querySelector(s),
+  all = (s) => [...document.querySelectorAll(s)];
+const section = $('#proces'),
+  header = $('header'),
+  menu = $('.menu');
+const chapters = all('.chapter'),
+  steps = all('.steps button'),
+  links = all('nav a');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const stops = [0, 0.15, 0.26, 0.39, 0.54, 0.67, 0.79, 1];
+const boundaries = [0, .10, .20, .30, .495, .60, .75, .92, 1];
+const sheets = ['Plan parter','Fundație','Structură','Etajele 2–3','Fațadă','Instalații','Finisaje','Interior'];
+let active = 0,
+  last = -1,
+  scene,
+  pending = 0,
+  end = 0;
+const clamp = (x) => Math.max(0, Math.min(x, 1));
+function toggleMenu(open) {
+  header.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+  menu.setAttribute('aria-label', open ? 'Închide meniul' : 'Deschide meniul');
+}
+menu.onclick = () => {
+  const open = !header.classList.contains('open');
+  toggleMenu(open);
+  if (open) links[0].focus({ preventScroll: true });
+};
+header.addEventListener('focusout', (e) => {
+  if (e.relatedTarget && !header.contains(e.relatedTarget)) toggleMenu(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && header.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener('click', (e) => {
+  if (!menu.contains(e.target)) toggleMenu(false);
+});
+function go(i) {
+  if (!scene || i >= stops.length) {
+    $('#proiecte').scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth' });
+    return;
+  }
+  window.scrollTo({
+    top: Math.round(stops[i] * end),
+    behavior: motion.matches ? 'instant' : 'smooth',
+  });
+}
+steps.forEach((b, i) => (b.onclick = () => go(i)));
+$('.scroll').onclick = () => go(active === stops.length-1 && scrollY < end - 1 ? active : active + 1);
+all('a[href^="#"]').forEach((a) =>
+  a.addEventListener('click', (e) => {
+    const selector = a.getAttribute('href'),
+      element = $(selector);
+    if (!element) return;
+    e.preventDefault();
+    element.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth' });
+    if (a.classList.contains('skip')) {
+      element.tabIndex = -1;
+      element.focus({ preventScroll: true });
+    }
+    if (location.hash !== selector) history.pushState(null, '', selector);
+  })
+);
+let lastT = -1;
+function render() {
+  pending = 0;
+  if (!scene || !end) return;
+  const t = clamp(window.scrollY / end);
+  scene.frame(t);
+  lastT = t;
+  const i = Math.min(stops.length-1,boundaries.findLastIndex(x=>t>=x));
+  $('.stage').classList.toggle('interior',t>.83);
+  $('#current').textContent = String(Math.floor(t * 100 + 0.000001)).padStart(2, '0') + '%';
+  steps.forEach((b, n) => b.style.setProperty('--fill', clamp((t-boundaries[n])/(boundaries[n+1]-boundaries[n]))));
+  $('.scroll').setAttribute('aria-label', t >= 1 ? 'Descoperă proiectele' : 'Mergi la etapa următoare');
+  $('.scroll span+span').textContent = t >= 1 ? 'Descoperă proiectele' : 'Derulează pentru a construi';
+  if (i !== last) {
+    last = active = i;
+    chapters.forEach((c, n) => {
+      c.classList.toggle('show', n === i);
+      c.style.visibility = n === i ? 'visible' : 'hidden';
+      c.setAttribute('aria-hidden', n !== i);
+      if (i === n) steps[n].setAttribute('aria-current', 'step');
+      else steps[n].removeAttribute('aria-current');
+    });
+    $('.sheet').innerHTML = '<span>Planșa A–0' + (i + 1) + '</span><span>' + sheets[i] + '</span>';
+  }
+  const amount = motion.matches
+    ? 1
+    : 0.4 + 0.6 * clamp(Math.min(...boundaries.slice(1,-1).map(x=>Math.abs(t-x))) / 0.007);
+  chapters[i].style.opacity = amount;
+}
+function request() {
+  if (!pending) pending = requestAnimationFrame(render);
+}
+function scroll() {
+  const region =
+    links.filter((a) => $(a.hash).getBoundingClientRect().top <= innerHeight * 0.43).at(-1) || links[0];
+  if (!region.hasAttribute('aria-current')) {
+    for (const a of links) a.removeAttribute('aria-current');
+    region.setAttribute('aria-current', 'location');
+  }
+  header.classList.toggle('solid', scrollY > end + 6);
+  if (scene && (scrollY <= end || lastT !== 1)) request();
+}
+function resize() {
+  scene?.resize();
+  lastT = -1;
+  end = section.offsetHeight - $('.stage').offsetHeight;
+  scroll();
+}
+window.addEventListener('scroll', scroll, { passive: true });
+window.addEventListener('resize', resize);
+function unavailable() {
+  scene = null;
+  document.documentElement.classList.remove('enhanced');
+  $('.timeline').hidden = true;
+  $('.timeline').style.display = 'none';
+  $('.sheet').style.display = 'none';
+  $('.scroll span+span').textContent = 'Descoperă proiectele';
+  $('.art').style.display = 'none';
+  chapters.forEach((c, i) => {
+    c.style.visibility = i === 0 ? 'visible' : 'hidden';
+    c.style.opacity = i === 0 ? 1 : 0;
+  });
+  $('.chapter .eyebrow').textContent = 'Vizualizarea 3D necesită WebGL 2';
+  resize();
+}
+$('#model').addEventListener('webglcontextlost', unavailable);
+async function init() {
+  try {
+    const { film } = await import('./film.js?v=30a');
+    scene = film();
+    document.documentElement.classList.add('enhanced');
+    resize();
+    document.fonts.ready.then(request);
+  } catch (e) {
+    console.warn('WebGL 2', e);
+    unavailable();
+  }
+}
+init();
